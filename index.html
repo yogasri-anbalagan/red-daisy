@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>I love you, in every language - red daisy</title>
+<style>
+  :root { --bg:#000; --ink:#e9e9ee; --dim:#6f6f7a; --accent:#ff3b4e; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; background:var(--bg); overflow:hidden; color:var(--ink);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  canvas#scene { position:fixed; inset:0; width:100%; height:100%; display:block; }
+
+  /* top-left counters */
+  #hud { position:fixed; left:16px; top:14px; pointer-events:none; line-height:1; }
+  #hud .label { font-size:9px; color:var(--dim); letter-spacing:.04em; margin-bottom:5px; }
+  #hud .big { font-size:22px; font-weight:600; letter-spacing:-.01em; }
+  #hud .big small { font-size:10px; font-weight:400; color:var(--dim); margin-left:6px; }
+  #hud .row + .row { margin-top:14px; }
+
+  /* bottom code panel */
+  #code { position:fixed; left:0; right:0; bottom:0; height:132px; pointer-events:none;
+    background:linear-gradient(to top, rgba(0,0,0,.92) 60%, rgba(0,0,0,0)); padding:0 14px 10px; }
+  #tabs { display:flex; gap:18px; font-size:9px; color:var(--dim); border-bottom:1px solid #1d1d24; padding-bottom:5px; margin-bottom:6px; }
+  #tabs span.on { color:var(--ink); }
+  #lines { font-size:9.5px; line-height:1.55; color:#8d8d99; white-space:pre; overflow:hidden; height:84px; }
+  #lines .k { color:#ff7a8a; } #lines .s { color:#8ee6b4; } #lines .cur { color:var(--ink); }
+
+  #hint { position:fixed; right:12px; top:12px; font-size:10px; color:var(--dim); pointer-events:none; }
+  @media (prefers-reduced-motion: reduce) { #hint { display:none; } }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="hud">
+  <div class="row"><div class="label">sentences</div><div class="big"><span id="n">0</span><small id="nTotal"></small></div></div>
+  <div class="row"><div class="label">languages</div><div class="big"><span id="l">0</span><small id="lTotal"></small></div></div>
+</div>
+
+<div id="code">
+  <div id="tabs"><span class="on">languageData.json</span><span>petalCoords.js</span><span>wordShader.glsl</span></div>
+  <div id="lines"></div>
+</div>
+
+<div id="hint">click or press R to replay</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
